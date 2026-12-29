@@ -1,0 +1,11 @@
+project: savantenvs/duckx
+target: parse-xml
+testsuite:
+    - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+    - file://mayhem/parse-xml/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_xml
+    libfuzzer: true
+    dictionary: /mayhem/mayhem/parse-xml/parse-xml.dict
+    max_length: 1048576
+    timeout: 5

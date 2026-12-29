@@ -1,0 +1,11 @@
+project: savantenvs/duckx
+target: parse-word
+testsuite:
+    - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+    - file://mayhem/parse-word/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_parse
+    libfuzzer: true
+    dictionary: /mayhem/mayhem/parse-word/parse-word.dict
+    max_length: 1048576
+    timeout: 5
